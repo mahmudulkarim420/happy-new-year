@@ -1,574 +1,645 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy New Year 2026 - A Love Letter</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@200;300;400;600&family=Great+Vibes&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+      @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@200;300;400;600&family=Great+Vibes&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Raleway", sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        cursor: none;
+        -webkit-font-smoothing: antialiased;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+
+      /* Custom cursor */
+      .custom-cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.15s ease;
+        mix-blend-mode: difference;
+      }
+
+      .cursor-trail {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: rgba(240, 147, 251, 0.6);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        animation: trailFade 0.5s ease-out forwards;
+      }
+
+      @keyframes trailFade {
+        to {
+          transform: scale(2);
+          opacity: 0;
         }
+      }
 
-        body {
-            font-family: 'Raleway', sans-serif;
-            background: #000;
-            color: #fff;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-            cursor: none;
+      /* Multi-layer background */
+      .bg-layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      #bgCanvas1 {
+        z-index: 1;
+      }
+      #bgCanvas2 {
+        z-index: 2;
+      }
+      #bgCanvas3 {
+        z-index: 3;
+      }
+
+      .aurora {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 4;
+        background: linear-gradient(
+          45deg,
+          rgba(138, 35, 135, 0.2),
+          rgba(233, 64, 87, 0.2),
+          rgba(242, 113, 33, 0.2),
+          rgba(45, 108, 223, 0.2)
+        );
+        background-size: 400% 400%;
+        animation: auroraMove 20s ease infinite;
+        filter: blur(60px);
+        opacity: 0.6;
+      }
+
+      @keyframes auroraMove {
+        0%,
+        100% {
+          background-position: 0% 50%;
         }
-
-        /* Custom cursor */
-        .custom-cursor {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            transition: transform 0.15s ease;
-            mix-blend-mode: difference;
+        25% {
+          background-position: 100% 50%;
         }
-
-        .cursor-trail {
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            background: rgba(240, 147, 251, 0.6);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            animation: trailFade 0.5s ease-out forwards;
+        50% {
+          background-position: 100% 100%;
         }
-
-        @keyframes trailFade {
-            to {
-                transform: scale(2);
-                opacity: 0;
-            }
+        75% {
+          background-position: 0% 100%;
         }
+      }
 
-        /* Multi-layer background */
-        .bg-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
+      /* Main container */
+      .container {
+        position: relative;
+        z-index: 100;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+      }
+
+      /* Hero card with 3D effect */
+      .hero-card {
+        position: relative;
+        max-width: 1200px;
+        width: 100%;
+        perspective: 1500px;
+        animation: heroEntrance 2s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      @keyframes heroEntrance {
+        0% {
+          opacity: 0;
+          transform: translateY(150px) scale(0.8);
+          filter: blur(30px);
         }
-
-        #bgCanvas1 { z-index: 1; }
-        #bgCanvas2 { z-index: 2; }
-        #bgCanvas3 { z-index: 3; }
-
-        .aurora {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 4;
-            background: linear-gradient(45deg, 
-                rgba(138, 35, 135, 0.2), 
-                rgba(233, 64, 87, 0.2), 
-                rgba(242, 113, 33, 0.2),
-                rgba(45, 108, 223, 0.2));
-            background-size: 400% 400%;
-            animation: auroraMove 20s ease infinite;
-            filter: blur(60px);
-            opacity: 0.6;
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
         }
+      }
 
-        @keyframes auroraMove {
-            0%, 100% { background-position: 0% 50%; }
-            25% { background-position: 100% 50%; }
-            50% { background-position: 100% 100%; }
-            75% { background-position: 0% 100%; }
+      .card-inner {
+        position: relative;
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(40px) saturate(200%);
+        border: 3px solid transparent;
+        border-radius: 50px;
+        padding: 120px 100px;
+        transform-style: preserve-3d;
+        transition: transform 0.1s ease;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)),
+          linear-gradient(
+            135deg,
+            rgba(240, 147, 251, 0.3) 0%,
+            rgba(245, 87, 108, 0.3) 25%,
+            rgba(242, 113, 33, 0.3) 50%,
+            rgba(138, 35, 135, 0.3) 75%,
+            rgba(240, 147, 251, 0.3) 100%
+          );
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.1),
+          0 0 150px rgba(240, 147, 251, 0.2);
+        will-change: transform;
+      }
+
+      .card-inner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 48px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.05) 100%
+        );
+        animation: shimmerRotate 4s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes shimmerRotate {
+        0% {
+          transform: rotate(0deg);
         }
-
-        /* Main container */
-        .container {
-            position: relative;
-            z-index: 100;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 60px 20px;
+        100% {
+          transform: rotate(360deg);
         }
+      }
 
-        /* Hero card with 3D effect */
-        .hero-card {
-            position: relative;
-            max-width: 1200px;
-            width: 100%;
-            perspective: 1500px;
-            animation: heroEntrance 2s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        @keyframes heroEntrance {
-            0% {
-                opacity: 0;
-                transform: translateY(150px) scale(0.8);
-                filter: blur(30px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
-        }
-
-        .card-inner {
-            position: relative;
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(40px) saturate(200%);
-            border: 3px solid transparent;
-            border-radius: 50px;
-            padding: 120px 100px;
-            transform-style: preserve-3d;
-            transition: transform 0.1s ease;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)),
-                linear-gradient(135deg, 
-                    rgba(240, 147, 251, 0.3) 0%,
-                    rgba(245, 87, 108, 0.3) 25%,
-                    rgba(242, 113, 33, 0.3) 50%,
-                    rgba(138, 35, 135, 0.3) 75%,
-                    rgba(240, 147, 251, 0.3) 100%);
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            box-shadow: 
-                0 50px 100px rgba(0, 0, 0, 0.6),
-                inset 0 2px 0 rgba(255, 255, 255, 0.1),
-                0 0 150px rgba(240, 147, 251, 0.2);
-        }
-
+      /* Disable animations on mobile */
+      @media (max-width: 768px) {
         .card-inner::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 48px;
-            background: linear-gradient(135deg, 
-                rgba(255, 255, 255, 0.1) 0%,
-                transparent 50%,
-                rgba(255, 255, 255, 0.05) 100%);
-            animation: shimmerRotate 4s linear infinite;
-            pointer-events: none;
+          animation: none;
         }
-
-        @keyframes shimmerRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Floating orbs */
         .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0.4;
-            animation: orbFloat 8s ease-in-out infinite;
+          animation: none;
+          opacity: 0.2;
         }
-
-        .orb1 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(240, 147, 251, 0.8), transparent);
-            top: -100px;
-            left: -100px;
+        .main-title .word {
+          animation: none;
+          filter: drop-shadow(0 0 10px rgba(240, 147, 251, 0.3));
         }
-
-        .orb2 {
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(245, 87, 108, 0.8), transparent);
-            bottom: -80px;
-            right: -80px;
-            animation-delay: -4s;
+        .deco-line {
+          animation: none;
         }
-
-        .orb3 {
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(242, 113, 33, 0.8), transparent);
-            top: 50%;
-            right: -50px;
-            animation-delay: -2s;
+        .deco-line::before,
+        .deco-line::after {
+          animation: none;
         }
-
-        @keyframes orbFloat {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(30px, -30px) scale(1.1);
-            }
-            66% {
-                transform: translate(-20px, 20px) scale(0.9);
-            }
+        .message .special {
+          animation: none;
         }
-
-        /* Typography */
-        .pre-title {
-            font-size: 0.75em;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.4);
-            margin-bottom: 40px;
-            animation: fadeSlideIn 1s ease 0.5s both;
-            text-align: center;
-            font-weight: 200;
+        .heart-beat {
+          animation: none;
         }
+        .year-number {
+          animation: none;
+          filter: drop-shadow(0 10px 20px rgba(255, 107, 107, 0.3));
+        }
+      }
 
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-                filter: blur(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
+      /* Floating orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.4;
+        animation: orbFloat 8s ease-in-out infinite;
+      }
+
+      .orb1 {
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(240, 147, 251, 0.8), transparent);
+        top: -100px;
+        left: -100px;
+      }
+
+      .orb2 {
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(245, 87, 108, 0.8), transparent);
+        bottom: -80px;
+        right: -80px;
+        animation-delay: -4s;
+      }
+
+      .orb3 {
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(242, 113, 33, 0.8), transparent);
+        top: 50%;
+        right: -50px;
+        animation-delay: -2s;
+      }
+
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -30px) scale(1.1);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.9);
+        }
+      }
+
+      /* Typography */
+      .pre-title {
+        font-size: 0.75em;
+        letter-spacing: 8px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 40px;
+        animation: fadeSlideIn 1s ease 0.5s both;
+        text-align: center;
+        font-weight: 200;
+      }
+
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+          filter: blur(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      .main-title {
+        font-family: "Cinzel", serif;
+        font-size: 7em;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+        animation: fadeSlideIn 1s ease 0.7s both;
+      }
+
+      .main-title .word {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          #fff 0%,
+          #f093fb 20%,
+          #f5576c 40%,
+          #f27121 60%,
+          #f093fb 80%,
+          #fff 100%
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 8s ease infinite;
+        filter: drop-shadow(0 0 30px rgba(240, 147, 251, 0.6));
+        margin: 0 10px;
+      }
+
+      .main-title .word:nth-child(2) {
+        animation-delay: -2.6s;
+      }
+
+      .main-title .word:nth-child(3) {
+        animation-delay: -5.2s;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+          transform: translateY(0);
+        }
+        50% {
+          background-position: 100% 50%;
+          transform: translateY(-10px);
+        }
+      }
+
+      .year-display {
+        text-align: center;
+        margin: 50px 0;
+        animation: fadeSlideIn 1s ease 0.9s both;
+        perspective: 1000px;
+      }
+
+      .year-number {
+        font-family: "Cinzel", serif;
+        font-size: 12em;
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          #ffd700 0%,
+          #ffed4e 25%,
+          #ff6b6b 50%,
+          #ee5a6f 75%,
+          #ffd700 100%
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: yearAnimation 5s ease-in-out infinite;
+        display: inline-block;
+        position: relative;
+        transform-style: preserve-3d;
+      }
+
+      @keyframes yearAnimation {
+        0%,
+        100% {
+          background-position: 0% 50%;
+          transform: rotateY(-5deg) scale(1);
+          filter: drop-shadow(0 30px 60px rgba(255, 215, 0, 0.5));
+        }
+        50% {
+          background-position: 100% 50%;
+          transform: rotateY(5deg) scale(1.08);
+          filter: drop-shadow(0 40px 80px rgba(255, 107, 107, 0.6));
+        }
+      }
+
+      /* Decorative line */
+      .deco-line {
+        position: relative;
+        width: 200px;
+        height: 3px;
+        margin: 60px auto;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+        animation: fadeSlideIn 1s ease 1.1s both, lineExpand 3s ease-in-out infinite;
+      }
+
+      @keyframes lineExpand {
+        0%,
+        100% {
+          width: 200px;
+          opacity: 0.6;
+        }
+        50% {
+          width: 300px;
+          opacity: 1;
+        }
+      }
+
+      .deco-line::before,
+      .deco-line::after {
+        content: "✦";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.2em;
+        animation: decoSpin 4s linear infinite;
+      }
+
+      .deco-line::before {
+        left: -30px;
+      }
+
+      .deco-line::after {
+        right: -30px;
+        animation-direction: reverse;
+      }
+
+      @keyframes decoSpin {
+        from {
+          transform: translateY(-50%) rotate(0deg);
+        }
+        to {
+          transform: translateY(-50%) rotate(360deg);
+        }
+      }
+
+      /* Message */
+      .message-box {
+        animation: fadeSlideIn 1s ease 1.3s both;
+        text-align: center;
+      }
+
+      .message {
+        font-size: 1.4em;
+        line-height: 2.5;
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 300;
+        letter-spacing: 1px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .message .special {
+        position: relative;
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 400;
+        font-family: "Great Vibes", cursive;
+        font-size: 1.2em;
+        display: inline-block;
+        animation: wordPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes wordPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 5px rgba(240, 147, 251, 0.3));
+        }
+        50% {
+          transform: scale(1.05);
+          filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.6));
+        }
+      }
+
+      /* Signature */
+      .signature-section {
+        margin-top: 80px;
+        text-align: center;
+        animation: fadeSlideIn 1s ease 1.5s both;
+      }
+
+      .signature-line-top {
+        width: 120px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        margin: 0 auto 30px;
+      }
+
+      .signature-text {
+        font-family: "Great Vibes", cursive;
+        font-size: 2.5em;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 2px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .heart-beat {
+        display: inline-block;
+        color: #f5576c;
+        font-size: 1.2em;
+        animation: heartBeatPulse 1.2s ease-in-out infinite;
+        margin-left: 15px;
+        filter: drop-shadow(0 0 10px rgba(245, 87, 108, 0.6));
+      }
+
+      @keyframes heartBeatPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10%,
+        30% {
+          transform: scale(1.15);
+        }
+        20%,
+        40% {
+          transform: scale(1);
+        }
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      .sparkle::before {
+        content: "✨";
+        font-size: 20px;
+        animation: sparkleAnim 1s ease-out forwards;
+      }
+
+      @keyframes sparkleAnim {
+        0% {
+          transform: translateY(0) scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) scale(1.5) rotate(180deg);
+          opacity: 0;
+        }
+      }
+
+      /* Floating shapes */
+      .shape {
+        position: fixed;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .shape-heart {
+        font-size: 25px;
+        color: rgba(245, 87, 108, 0.6);
+        animation: shapeFloat 12s ease-in-out infinite;
+      }
+
+      .shape-star {
+        font-size: 20px;
+        color: rgba(255, 215, 0, 0.6);
+        animation: shapeFloat 10s ease-in-out infinite;
+      }
+
+      @keyframes shapeFloat {
+        0% {
+          transform: translate(0, 100vh) rotate(0deg) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(100px, -100px) rotate(360deg) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .card-inner {
+          padding: 80px 60px;
         }
 
         .main-title {
-            font-family: 'Cinzel', serif;
-            font-size: 7em;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-            animation: fadeSlideIn 1s ease 0.7s both;
-        }
-
-        .main-title .word {
-            display: inline-block;
-            background: linear-gradient(135deg, 
-                #fff 0%, 
-                #f093fb 20%,
-                #f5576c 40%,
-                #f27121 60%,
-                #f093fb 80%,
-                #fff 100%);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 8s ease infinite;
-            filter: drop-shadow(0 0 30px rgba(240, 147, 251, 0.6));
-            margin: 0 10px;
-        }
-
-        .main-title .word:nth-child(2) {
-            animation-delay: -2.6s;
-        }
-
-        .main-title .word:nth-child(3) {
-            animation-delay: -5.2s;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% {
-                background-position: 0% 50%;
-                transform: translateY(0);
-            }
-            50% {
-                background-position: 100% 50%;
-                transform: translateY(-10px);
-            }
-        }
-
-        .year-display {
-            text-align: center;
-            margin: 50px 0;
-            animation: fadeSlideIn 1s ease 0.9s both;
-            perspective: 1000px;
+          font-size: 5em;
         }
 
         .year-number {
-            font-family: 'Cinzel', serif;
-            font-size: 12em;
-            font-weight: 700;
-            background: linear-gradient(135deg, 
-                #ffd700 0%, 
-                #ffed4e 25%,
-                #ff6b6b 50%,
-                #ee5a6f 75%,
-                #ffd700 100%);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: yearAnimation 5s ease-in-out infinite;
-            display: inline-block;
-            position: relative;
-            transform-style: preserve-3d;
-        }
-
-        @keyframes yearAnimation {
-            0%, 100% {
-                background-position: 0% 50%;
-                transform: rotateY(-5deg) scale(1);
-                filter: drop-shadow(0 30px 60px rgba(255, 215, 0, 0.5));
-            }
-            50% {
-                background-position: 100% 50%;
-                transform: rotateY(5deg) scale(1.08);
-                filter: drop-shadow(0 40px 80px rgba(255, 107, 107, 0.6));
-            }
-        }
-
-        /* Decorative line */
-        .deco-line {
-            position: relative;
-            width: 200px;
-            height: 3px;
-            margin: 60px auto;
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(255, 255, 255, 0.8), 
-                transparent);
-            animation: fadeSlideIn 1s ease 1.1s both, lineExpand 3s ease-in-out infinite;
-        }
-
-        @keyframes lineExpand {
-            0%, 100% {
-                width: 200px;
-                opacity: 0.6;
-            }
-            50% {
-                width: 300px;
-                opacity: 1;
-            }
-        }
-
-        .deco-line::before,
-        .deco-line::after {
-            content: '✦';
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.2em;
-            animation: decoSpin 4s linear infinite;
-        }
-
-        .deco-line::before {
-            left: -30px;
-        }
-
-        .deco-line::after {
-            right: -30px;
-            animation-direction: reverse;
-        }
-
-        @keyframes decoSpin {
-            from { transform: translateY(-50%) rotate(0deg); }
-            to { transform: translateY(-50%) rotate(360deg); }
-        }
-
-        /* Message */
-        .message-box {
-            animation: fadeSlideIn 1s ease 1.3s both;
-            text-align: center;
+          font-size: 8em;
         }
 
         .message {
-            font-size: 1.4em;
-            line-height: 2.5;
-            color: rgba(255, 255, 255, 0.95);
-            font-weight: 300;
-            letter-spacing: 1px;
-            max-width: 900px;
-            margin: 0 auto;
+          font-size: 1.2em;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .card-inner {
+          padding: 60px 40px;
         }
 
-        .message .special {
-            position: relative;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 400;
-            font-family: 'Great Vibes', cursive;
-            font-size: 1.2em;
-            display: inline-block;
-            animation: wordPulse 2s ease-in-out infinite;
+        .main-title {
+          font-size: 3.5em;
         }
 
-        @keyframes wordPulse {
-            0%, 100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 5px rgba(240, 147, 251, 0.3));
-            }
-            50% {
-                transform: scale(1.05);
-                filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.6));
-            }
+        .year-number {
+          font-size: 5em;
         }
 
-        /* Signature */
-        .signature-section {
-            margin-top: 80px;
-            text-align: center;
-            animation: fadeSlideIn 1s ease 1.5s both;
-        }
-
-        .signature-line-top {
-            width: 120px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            margin: 0 auto 30px;
+        .message {
+          font-size: 1em;
+          line-height: 2.2;
         }
 
         .signature-text {
-            font-family: 'Great Vibes', cursive;
-            font-size: 2.5em;
-            color: rgba(255, 255, 255, 0.9);
-            letter-spacing: 2px;
-            position: relative;
-            display: inline-block;
+          font-size: 2em;
         }
-
-        .heart-beat {
-            display: inline-block;
-            color: #f5576c;
-            font-size: 1.2em;
-            animation: heartBeatPulse 1.2s ease-in-out infinite;
-            margin-left: 15px;
-            filter: drop-shadow(0 0 10px rgba(245, 87, 108, 0.6));
-        }
-
-        @keyframes heartBeatPulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            10%, 30% {
-                transform: scale(1.15);
-            }
-            20%, 40% {
-                transform: scale(1);
-            }
-        }
-
-        /* Sparkles */
-        .sparkle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-        }
-
-        .sparkle::before {
-            content: '✨';
-            font-size: 20px;
-            animation: sparkleAnim 1s ease-out forwards;
-        }
-
-        @keyframes sparkleAnim {
-            0% {
-                transform: translateY(0) scale(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100px) scale(1.5) rotate(180deg);
-                opacity: 0;
-            }
-        }
-
-        /* Floating shapes */
-        .shape {
-            position: fixed;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .shape-heart {
-            font-size: 25px;
-            color: rgba(245, 87, 108, 0.6);
-            animation: shapeFloat 12s ease-in-out infinite;
-        }
-
-        .shape-star {
-            font-size: 20px;
-            color: rgba(255, 215, 0, 0.6);
-            animation: shapeFloat 10s ease-in-out infinite;
-        }
-
-        @keyframes shapeFloat {
-            0% {
-                transform: translate(0, 100vh) rotate(0deg) scale(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate(100px, -100px) rotate(360deg) scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .card-inner {
-                padding: 80px 60px;
-            }
-            
-            .main-title {
-                font-size: 5em;
-            }
-            
-            .year-number {
-                font-size: 8em;
-            }
-            
-            .message {
-                font-size: 1.2em;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .card-inner {
-                padding: 60px 40px;
-            }
-            
-            .main-title {
-                font-size: 3.5em;
-            }
-            
-            .year-number {
-                font-size: 5em;
-            }
-            
-            .message {
-                font-size: 1em;
-                line-height: 2.2;
-            }
-            
-            .signature-text {
-                font-size: 2em;
-            }
-        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Custom cursor -->
     <div class="custom-cursor"></div>
 
@@ -580,296 +651,339 @@
 
     <!-- Main content -->
     <div class="container">
-    <div class="hero-card">
+      <div class="hero-card">
         <div class="card-inner" id="card">
-            <div class="orb orb1"></div>
-            <div class="orb orb2"></div>
-            <div class="orb orb3"></div>
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="orb orb3"></div>
 
-            <div class="pre-title">A Promise Wrapped in a New Beginning</div>
-            
-            <h1 class="main-title">
-                <span class="word">Happy</span>
-                <span class="word">New</span>
-                <span class="word">Year</span>
-            </h1>
-            
-            <div class="year-display">
-                <div class="year-number">2026</div>
+          <div class="pre-title">A Promise Wrapped in a New Beginning</div>
+
+          <h1 class="main-title">
+            <span class="word">Happy</span>
+            <span class="word">New</span>
+            <span class="word">Year</span>
+          </h1>
+
+          <div class="year-display">
+            <div class="year-number">2026</div>
+          </div>
+
+          <div class="deco-line"></div>
+
+          <div class="message-box">
+            <p class="message">
+              As the clock strikes midnight and a brand-new year begins, my heart whispers only your
+              name.
+              <br /><br />
+              Every moment with you feels like a
+              <span class="special">beautiful dream</span>, one I never want to wake up from.
+              <br /><br />
+              You are my
+              <span class="special">sunshine</span> on cloudy days, my
+              <span class="special">peace</span> in chaos, and the reason my heart smiles without a
+              reason. <br /><br />
+              In this new year, I don’t wish for perfection— I only wish for
+              <span class="special">us</span>, growing, laughing, dreaming, and falling deeper in
+              love every single day. <br /><br />
+              Here’s to <span class="special">365 new chances</span>
+              to love you more than I did yesterday.
+            </p>
+          </div>
+
+          <div class="signature-section">
+            <div class="signature-line-top"></div>
+            <div class="signature-text">
+              Forever yours, always and endlessly
+              <span class="heart-beat">♥</span>
             </div>
-            
-            <div class="deco-line"></div>
-            
-            <div class="message-box">
-                <p class="message">
-                    As the clock strikes midnight and a brand-new year begins,  
-                    my heart whispers only your name.
-                    <br><br>
-                    Every moment with you feels like a 
-                    <span class="special">beautiful dream</span>,  
-                    one I never want to wake up from.
-                    <br><br>
-                    You are my 
-                    <span class="special">sunshine</span> on cloudy days,  
-                    my <span class="special">peace</span> in chaos,  
-                    and the reason my heart smiles without a reason.
-                    <br><br>
-                    In this new year, I don’t wish for perfection—  
-                    I only wish for <span class="special">us</span>,  
-                    growing, laughing, dreaming,  
-                    and falling deeper in love every single day.
-                    <br><br>
-                    Here’s to <span class="special">365 new chances</span>  
-                    to love you more than I did yesterday.
-                </p>
-            </div>
-            
-            <div class="signature-section">
-                <div class="signature-line-top"></div>
-                <div class="signature-text">
-                    Forever yours, always and endlessly
-                    <span class="heart-beat">♥</span>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
-</div>
-
 
     <script>
-        // Multi-layer particle system
-        const canvas1 = document.getElementById('bgCanvas1');
-        const canvas2 = document.getElementById('bgCanvas2');
-        const canvas3 = document.getElementById('bgCanvas3');
-        const ctx1 = canvas1.getContext('2d');
-        const ctx2 = canvas2.getContext('2d');
-        const ctx3 = canvas3.getContext('2d');
+      // Detect if on mobile device
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
 
-        function resizeCanvas() {
-            canvas1.width = canvas2.width = canvas3.width = window.innerWidth;
-            canvas1.height = canvas2.height = canvas3.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+      // Multi-layer particle system
+      const canvas1 = document.getElementById("bgCanvas1");
+      const canvas2 = document.getElementById("bgCanvas2");
+      const canvas3 = document.getElementById("bgCanvas3");
+      const ctx1 = canvas1.getContext("2d");
+      const ctx2 = canvas2.getContext("2d");
+      const ctx3 = canvas3.getContext("2d");
 
-        // Layer 1: Slow drifting particles
-        class SlowParticle {
-            constructor() {
-                this.reset();
-                this.y = Math.random() * canvas1.height;
-            }
+      function resizeCanvas() {
+        canvas1.width = canvas2.width = canvas3.width = window.innerWidth;
+        canvas1.height = canvas2.height = canvas3.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
 
-            reset() {
-                this.x = Math.random() * canvas1.width;
-                this.y = -10;
-                this.size = Math.random() * 2 + 1;
-                this.speedY = Math.random() * 0.3 + 0.1;
-                this.speedX = (Math.random() - 0.5) * 0.2;
-                this.opacity = Math.random() * 0.3 + 0.2;
-            }
-
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                if (this.y > canvas1.height) this.reset();
-            }
-
-            draw() {
-                ctx1.save();
-                ctx1.globalAlpha = this.opacity;
-                ctx1.fillStyle = '#fff';
-                ctx1.beginPath();
-                ctx1.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx1.fill();
-                ctx1.restore();
-            }
+      // Layer 1: Slow drifting particles
+      class SlowParticle {
+        constructor() {
+          this.reset();
+          this.y = Math.random() * canvas1.height;
         }
 
-        // Layer 2: Medium glowing particles
-        class GlowParticle {
-            constructor() {
-                this.reset();
-                this.y = Math.random() * canvas2.height;
-            }
-
-            reset() {
-                this.x = Math.random() * canvas2.width;
-                this.y = -10;
-                this.size = Math.random() * 4 + 2;
-                this.speedY = Math.random() * 0.8 + 0.3;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.6 + 0.4;
-                this.hue = Math.random() * 60 + 280;
-            }
-
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                if (this.y > canvas2.height) this.reset();
-            }
-
-            draw() {
-                ctx2.save();
-                ctx2.globalAlpha = this.opacity;
-                const gradient = ctx2.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
-                gradient.addColorStop(0, `hsla(${this.hue}, 80%, 60%, 1)`);
-                gradient.addColorStop(1, `hsla(${this.hue}, 80%, 60%, 0)`);
-                ctx2.fillStyle = gradient;
-                ctx2.beginPath();
-                ctx2.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
-                ctx2.fill();
-                ctx2.restore();
-            }
+        reset() {
+          this.x = Math.random() * canvas1.width;
+          this.y = -10;
+          this.size = Math.random() * 2 + 1;
+          this.speedY = Math.random() * 0.3 + 0.1;
+          this.speedX = (Math.random() - 0.5) * 0.2;
+          this.opacity = Math.random() * 0.3 + 0.2;
         }
 
-        // Layer 3: Fast shooting stars
-        class ShootingStar {
-            constructor() {
-                this.reset();
-            }
-
-            reset() {
-                this.x = Math.random() * canvas3.width;
-                this.y = Math.random() * canvas3.height * 0.3;
-                this.length = Math.random() * 80 + 40;
-                this.speed = Math.random() * 15 + 10;
-                this.opacity = Math.random() * 0.5 + 0.5;
-                this.angle = Math.PI / 4;
-            }
-
-            update() {
-                this.x += Math.cos(this.angle) * this.speed;
-                this.y += Math.sin(this.angle) * this.speed;
-                if (this.x > canvas3.width || this.y > canvas3.height) {
-                    this.reset();
-                }
-            }
-
-            draw() {
-                ctx3.save();
-                ctx3.globalAlpha = this.opacity;
-                const gradient = ctx3.createLinearGradient(
-                    this.x, this.y,
-                    this.x - Math.cos(this.angle) * this.length,
-                    this.y - Math.sin(this.angle) * this.length
-                );
-                gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                ctx3.strokeStyle = gradient;
-                ctx3.lineWidth = 2;
-                ctx3.beginPath();
-                ctx3.moveTo(this.x, this.y);
-                ctx3.lineTo(
-                    this.x - Math.cos(this.angle) * this.length,
-                    this.y - Math.sin(this.angle) * this.length
-                );
-                ctx3.stroke();
-                ctx3.restore();
-            }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          if (this.y > canvas1.height) this.reset();
         }
 
-        const slowParticles = Array.from({ length: 100 }, () => new SlowParticle());
-        const glowParticles = Array.from({ length: 50 }, () => new GlowParticle());
-        const shootingStars = Array.from({ length: 5 }, () => new ShootingStar());
-
-        function animate() {
-            ctx1.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx1.fillRect(0, 0, canvas1.width, canvas1.height);
-
-            ctx2.fillStyle = 'rgba(0, 0, 0, 0.1)';
-            ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
-
-            ctx3.clearRect(0, 0, canvas3.width, canvas3.height);
-
-            slowParticles.forEach(p => { p.update(); p.draw(); });
-            glowParticles.forEach(p => { p.update(); p.draw(); });
-            shootingStars.forEach(s => { s.update(); s.draw(); });
-
-            requestAnimationFrame(animate);
+        draw() {
+          ctx1.save();
+          ctx1.globalAlpha = this.opacity;
+          ctx1.fillStyle = "#fff";
+          ctx1.beginPath();
+          ctx1.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx1.fill();
+          ctx1.restore();
         }
-        animate();
+      }
 
-        // Custom cursor
-        const cursor = document.querySelector('.custom-cursor');
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
+      // Layer 2: Medium glowing particles
+      class GlowParticle {
+        constructor() {
+          this.reset();
+          this.y = Math.random() * canvas2.height;
+        }
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
+        reset() {
+          this.x = Math.random() * canvas2.width;
+          this.y = -10;
+          this.size = Math.random() * 4 + 2;
+          this.speedY = Math.random() * 0.8 + 0.3;
+          this.speedX = (Math.random() - 0.5) * 0.5;
+          this.opacity = Math.random() * 0.6 + 0.4;
+          this.hue = Math.random() * 60 + 280;
+        }
+
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          if (this.y > canvas2.height) this.reset();
+        }
+
+        draw() {
+          ctx2.save();
+          ctx2.globalAlpha = this.opacity;
+          const gradient = ctx2.createRadialGradient(
+            this.x,
+            this.y,
+            0,
+            this.x,
+            this.y,
+            this.size * 2
+          );
+          gradient.addColorStop(0, `hsla(${this.hue}, 80%, 60%, 1)`);
+          gradient.addColorStop(1, `hsla(${this.hue}, 80%, 60%, 0)`);
+          ctx2.fillStyle = gradient;
+          ctx2.beginPath();
+          ctx2.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.restore();
+        }
+      }
+
+      // Layer 3: Fast shooting stars
+      class ShootingStar {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = Math.random() * canvas3.width;
+          this.y = Math.random() * canvas3.height * 0.3;
+          this.length = Math.random() * 80 + 40;
+          this.speed = Math.random() * 15 + 10;
+          this.opacity = Math.random() * 0.5 + 0.5;
+          this.angle = Math.PI / 4;
+        }
+
+        update() {
+          this.x += Math.cos(this.angle) * this.speed;
+          this.y += Math.sin(this.angle) * this.speed;
+          if (this.x > canvas3.width || this.y > canvas3.height) {
+            this.reset();
+          }
+        }
+
+        draw() {
+          ctx3.save();
+          ctx3.globalAlpha = this.opacity;
+          const gradient = ctx3.createLinearGradient(
+            this.x,
+            this.y,
+            this.x - Math.cos(this.angle) * this.length,
+            this.y - Math.sin(this.angle) * this.length
+          );
+          gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+          gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx3.strokeStyle = gradient;
+          ctx3.lineWidth = 2;
+          ctx3.beginPath();
+          ctx3.moveTo(this.x, this.y);
+          ctx3.lineTo(
+            this.x - Math.cos(this.angle) * this.length,
+            this.y - Math.sin(this.angle) * this.length
+          );
+          ctx3.stroke();
+          ctx3.restore();
+        }
+      }
+
+      const slowParticles = Array.from({ length: isMobile ? 30 : 100 }, () => new SlowParticle());
+      const glowParticles = Array.from({ length: isMobile ? 15 : 50 }, () => new GlowParticle());
+      const shootingStars = Array.from({ length: isMobile ? 0 : 5 }, () => new ShootingStar());
+
+      let frameCount = 0;
+      function animate() {
+        // Reduce animation frequency on mobile
+        if (isMobile && frameCount % 2 !== 0) {
+          requestAnimationFrame(animate);
+          frameCount++;
+          return;
+        }
+
+        ctx1.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx1.fillRect(0, 0, canvas1.width, canvas1.height);
+
+        ctx2.fillStyle = "rgba(0, 0, 0, 0.1)";
+        ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
+
+        ctx3.clearRect(0, 0, canvas3.width, canvas3.height);
+
+        slowParticles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        glowParticles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        shootingStars.forEach((s) => {
+          s.update();
+          s.draw();
+        });
+
+        frameCount++;
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // Custom cursor - disable on mobile
+      const cursor = document.querySelector(".custom-cursor");
+      if (!isMobile) {
+        let mouseX = 0,
+          mouseY = 0;
+        let cursorX = 0,
+          cursorY = 0;
+
+        document.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
         });
 
         function updateCursor() {
-            cursorX += (mouseX - cursorX) * 0.1;
-            cursorY += (mouseY - cursorY) * 0.1;
-            cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
-            requestAnimationFrame(updateCursor);
+          cursorX += (mouseX - cursorX) * 0.1;
+          cursorY += (mouseY - cursorY) * 0.1;
+          cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+          requestAnimationFrame(updateCursor);
         }
         updateCursor();
 
-        // Cursor trail
+        // Cursor trail - increase throttle for better performance
         let lastTrail = 0;
-        document.addEventListener('mousemove', (e) => {
-            const now = Date.now();
-            if (now - lastTrail > 30) {
-                const trail = document.createElement('div');
-                trail.className = 'cursor-trail';
-                trail.style.left = e.clientX - 4 + 'px';
-                trail.style.top = e.clientY - 4 + 'px';
-                document.body.appendChild(trail);
-                setTimeout(() => trail.remove(), 500);
-                lastTrail = now;
-            }
+        document.addEventListener("mousemove", (e) => {
+          const now = Date.now();
+          if (now - lastTrail > 50) {
+            const trail = document.createElement("div");
+            trail.className = "cursor-trail";
+            trail.style.left = e.clientX - 4 + "px";
+            trail.style.top = e.clientY - 4 + "px";
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 500);
+            lastTrail = now;
+          }
         });
+      } else {
+        cursor.style.display = "none";
+      }
 
-        // 3D card tilt effect
-        const card = document.getElementById('card');
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = (y - centerY) / 20;
-            const rotateY = (centerX - x) / 20;
-            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      // 3D card tilt effect - disable on mobile
+      const card = document.getElementById("card");
+      if (!isMobile) {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = (y - centerY) / 20;
+          const rotateY = (centerX - x) / 20;
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
         });
+      }
 
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'rotateX(0) rotateY(0)';
-        });
-
-        // Sparkle on click
-        document.addEventListener('click', (e) => {
-            for (let i = 0; i < 3; i++) {
-                setTimeout(() => {
-                    const sparkle = document.createElement('div');
-                    sparkle.className = 'sparkle';
-                    sparkle.style.left = e.clientX + (Math.random() - 0.5) * 40 + 'px';
-                    sparkle.style.top = e.clientY + (Math.random() - 0.5) * 40 + 'px';
-                    document.body.appendChild(sparkle);
-                    setTimeout(() => sparkle.remove(), 1000);
-                }, i * 100);
-            }
-        });
-
-        // Floating shapes
-        function createFloatingShape() {
-            const shape = document.createElement('div');
-            shape.className = 'shape ' + (Math.random() > 0.5 ? 'shape-heart' : 'shape-star');
-            shape.textContent = shape.classList.contains('shape-heart') ? '♥' : '★';
-            shape.style.left = Math.random() * 100 + '%';
-            shape.style.bottom = '-50px';
-            shape.style.animationDelay = Math.random() * 2 + 's';
-            shape.style.animationDuration = (Math.random() * 4 + 8) + 's';
-            document.body.appendChild(shape);
-
-            setTimeout(() => shape.remove(), 12000);
+      card.addEventListener("mouseleave", () => {
+        if (!isMobile) {
+          card.style.transform = "rotateX(0) rotateY(0)";
         }
+      });
 
+      // Sparkle on click - throttle on mobile
+      document.addEventListener("click", (e) => {
+        if (isMobile) return; // Disable on mobile
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.left = e.clientX + (Math.random() - 0.5) * 40 + "px";
+            sparkle.style.top = e.clientY + (Math.random() - 0.5) * 40 + "px";
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+          }, i * 100);
+        }
+      });
+
+      // Floating shapes - reduce frequency on mobile
+      function createFloatingShape() {
+        const shape = document.createElement("div");
+        shape.className = "shape " + (Math.random() > 0.5 ? "shape-heart" : "shape-star");
+        shape.textContent = shape.classList.contains("shape-heart") ? "♥" : "★";
+        shape.style.left = Math.random() * 100 + "%";
+        shape.style.bottom = "-50px";
+        shape.style.animationDelay = Math.random() * 2 + "s";
+        shape.style.animationDuration = Math.random() * 4 + 8 + "s";
+        document.body.appendChild(shape);
+
+        setTimeout(() => shape.remove(), 12000);
+      }
+
+      // Reduce floating shapes on mobile
+      if (!isMobile) {
         setInterval(createFloatingShape, 800);
         setInterval(() => {
-            if (Math.random() > 0.7) createFloatingShape();
+          if (Math.random() > 0.7) createFloatingShape();
         }, 500);
+      } else {
+        setInterval(createFloatingShape, 2000); // Much slower on mobile
+      }
     </script>
-</body>
+  </body>
+</html>
